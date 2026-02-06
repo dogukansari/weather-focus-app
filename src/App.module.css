@@ -1,0 +1,1066 @@
+/* Weather Focus - Main App Styles with Themes and Dark Mode */
+
+/* ============================================
+   BASE CONTAINER STYLES
+   ============================================ */
+.container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: background 0.4s ease, color 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   LIGHT MODE - FIXED BACKGROUND
+   ============================================ */
+.lightMode {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ============================================
+   DARK MODE - FIXED BACKGROUND
+   ============================================ */
+.darkMode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+/* ============================================
+   MAIN LAYOUT (Theme | Card | Dark Mode)
+   ============================================ */
+.mainLayout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Side Panels */
+.sidePanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   VERTICAL THEME BAR (Left Side)
+   ============================================ */
+.themeBarVertical {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.themeButtonVertical {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.themeButtonVertical:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transform: scale(1.1);
+}
+
+.themeButtonVertical.activeTheme {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.themeButtonIcon {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.activeIndicatorVertical {
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  background: var(--theme-color, white);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--theme-color, white);
+}
+
+/* ============================================
+   DARK MODE TOGGLE (Right Side)
+   ============================================ */
+.darkModeToggle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.darkModeToggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08);
+}
+
+.darkModeIcon {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.darkModeToggle:hover .darkModeIcon {
+  transform: rotate(20deg);
+}
+
+/* ============================================
+   WEATHER CARD BASE STYLES
+   ============================================ */
+.weatherCard {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  flex-shrink: 1;
+}
+
+.darkMode .weatherCard {
+  background: rgba(30, 30, 50, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.5px;
+}
+
+.darkMode .title {
+  color: #f0f0f0;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #718096;
+  margin: 0 0 1.25rem 0;
+  font-weight: 400;
+}
+
+.darkMode .subtitle {
+  color: #a0a0b0;
+}
+
+/* ============================================
+   MODERN SEARCH SECTION
+   ============================================ */
+.searchSection {
+  display: flex;
+  align-items: center;
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.2rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.darkMode .searchSection {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.searchFocused {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.darkMode .searchFocused {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.4rem;
+}
+
+.searchIcon {
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  opacity: 0.5;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 0.6rem 0;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  outline: none;
+  color: #2d3748;
+  min-width: 0;
+}
+
+.darkMode .searchInput {
+  color: #f0f0f0;
+}
+
+.searchInput::placeholder {
+  color: #a0aec0;
+}
+
+.darkMode .searchInput::placeholder {
+  color: #707080;
+}
+
+.clearButton {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: #e2e8f0;
+  color: #718096;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.darkMode .clearButton {
+  background: rgba(255, 255, 255, 0.1);
+  color: #a0a0b0;
+}
+
+.clearButton:hover {
+  background: #cbd5e0;
+}
+
+.darkMode .clearButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.searchButton {
+  padding: 0.55rem 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.searchButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.searchButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   CITY GRID
+   ============================================ */
+.cityGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cityCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.5rem 0.3rem;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.darkMode .cityCard {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cityCard:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+  transform: translateY(-2px);
+}
+
+.darkMode .cityCard:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.activeCityCard {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: transparent;
+  color: white;
+}
+
+.darkMode .activeCityCard {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.activeCityCard .cityCardName {
+  color: white;
+}
+
+.cityFlag {
+  font-size: 1.2rem;
+}
+
+.cityCardName {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #4a5568;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.darkMode .cityCardName {
+  color: #c0c0d0;
+}
+
+/* ============================================
+   CITY INFO
+   ============================================ */
+.cityName {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.darkMode .cityName {
+  color: #e0e0f0;
+}
+
+.countryBadge {
+  font-size: 0.65rem;
+  background: #edf2f7;
+  color: #718096;
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.darkMode .countryBadge {
+  background: rgba(255, 255, 255, 0.1);
+  color: #a0a0b0;
+}
+
+/* ============================================
+   TEMPERATURE & WEATHER
+   ============================================ */
+.temperature {
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1;
+}
+
+.darkMode .temperature {
+  color: #f0f0f0;
+}
+
+.temperatureUnit {
+  font-size: 1.3rem;
+  color: #718096;
+  vertical-align: super;
+}
+
+.darkMode .temperatureUnit {
+  color: #a0a0b0;
+}
+
+.condition {
+  font-size: 1rem;
+  color: #4a5568;
+  margin: 0.4rem 0 0 0;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.darkMode .condition {
+  color: #c0c0d0;
+}
+
+.weatherIcon {
+  font-size: 3rem;
+  margin: 0.4rem 0;
+}
+
+/* ============================================
+   WEATHER DETAILS
+   ============================================ */
+.details {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.darkMode .details {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.detailIcon {
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.detailLabel {
+  font-size: 0.65rem;
+  color: #a0aec0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.darkMode .detailLabel {
+  color: #707080;
+}
+
+.detailValue {
+  font-size: 1rem;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.darkMode .detailValue {
+  color: #e0e0f0;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+.loadingInner {
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: #718096;
+}
+
+.darkMode .loadingInner {
+  color: #a0a0b0;
+}
+
+.spinnerSmall {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.darkMode .spinnerSmall {
+  border-color: rgba(255, 255, 255, 0.1);
+  border-top-color: #667eea;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   ERROR STATE
+   ============================================ */
+.errorInner {
+  padding: 1.25rem 0;
+  text-align: center;
+}
+
+.errorIconSmall {
+  font-size: 2rem;
+}
+
+.retryButtonSmall {
+  margin-top: 0.75rem;
+  padding: 0.4rem 1.25rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.retryButtonSmall:hover {
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   REFRESH SECTION
+   ============================================ */
+.refreshSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.refreshButton {
+  padding: 0.4rem 0.9rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.refreshButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.lastUpdated {
+  font-size: 0.7rem;
+  color: #a0aec0;
+}
+
+.darkMode .lastUpdated {
+  color: #707080;
+}
+
+/* ============================================
+   API CREDIT
+   ============================================ */
+.apiCredit {
+  margin-top: 0.9rem;
+  font-size: 0.65rem;
+  color: #a0aec0;
+  text-align: center;
+}
+
+.darkMode .apiCredit {
+  color: #606070;
+}
+
+.apiCredit a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.apiCredit a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   THEME OVERRIDES
+   ============================================ */
+
+/* PIXEL THEME */
+.card_pixel {
+  background: #2a2d3e !important;
+  border: 4px solid #5fcde4 !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 #1a1c2c !important;
+  font-family: 'Courier New', monospace !important;
+}
+
+.card_pixel .title {
+  color: #5fcde4 !important;
+}
+
+.card_pixel .subtitle {
+  color: #a8b5c2 !important;
+}
+
+.card_pixel .cityName {
+  color: #f4f4f4 !important;
+}
+
+.card_pixel .temperature {
+  color: #ffcd75 !important;
+}
+
+.card_pixel .condition {
+  color: #38b764 !important;
+}
+
+.card_pixel .detailLabel {
+  color: #5fcde4 !important;
+}
+
+.card_pixel .detailValue {
+  color: #f4f4f4 !important;
+}
+
+.card_pixel .cityCardName {
+  color: #f4f4f4 !important;
+}
+
+.card_pixel .searchInput {
+  background: #1a1c2c !important;
+  color: #f4f4f4 !important;
+}
+
+.card_pixel .cityCard {
+  background: #3a3d4e !important;
+  border: 2px solid #5fcde4 !important;
+  border-radius: 0 !important;
+}
+
+.card_pixel .cityCard:hover,
+.card_pixel .activeCityCard {
+  background: #5fcde4 !important;
+  color: #1a1c2c !important;
+}
+
+.card_pixel .searchButton {
+  background: #5fcde4 !important;
+  color: #1a1c2c !important;
+  border-radius: 0 !important;
+}
+
+.card_pixel .refreshButton {
+  background: #5fcde4 !important;
+  color: #1a1c2c !important;
+  border-radius: 0 !important;
+}
+
+.card_pixel .details {
+  border-color: #5fcde4 !important;
+}
+
+/* NEON THEME */
+.card_neon {
+  background: rgba(15, 12, 41, 0.95) !important;
+  border: 2px solid #ff00ff !important;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.4) !important;
+}
+
+.card_neon .title {
+  color: #00ffff !important;
+  text-shadow: 0 0 10px #00ffff;
+  animation: neonFlicker 2s infinite alternate;
+}
+
+.card_neon .subtitle {
+  color: #ff00ff !important;
+}
+
+.card_neon .cityName {
+  color: #ffffff !important;
+}
+
+.card_neon .temperature {
+  color: #ff00ff !important;
+  text-shadow: 0 0 20px #ff00ff;
+}
+
+.card_neon .condition {
+  color: #00ff88 !important;
+}
+
+.card_neon .detailLabel {
+  color: #00ffff !important;
+}
+
+.card_neon .detailValue {
+  color: #ffffff !important;
+}
+
+.card_neon .cityCardName {
+  color: #00ffff !important;
+}
+
+.card_neon .cityCard {
+  background: transparent !important;
+  border: 1px solid #00ffff !important;
+}
+
+.card_neon .cityCard:hover,
+.card_neon .activeCityCard {
+  background: #00ffff !important;
+  color: #0f0c29 !important;
+}
+
+.card_neon .searchButton {
+  background: linear-gradient(135deg, #ff00ff, #00ffff) !important;
+}
+
+.card_neon .refreshButton {
+  background: linear-gradient(135deg, #ff00ff, #00ffff) !important;
+}
+
+@keyframes neonFlicker {
+
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    text-shadow: 0 0 10px #00ffff;
+  }
+
+  20%,
+  24%,
+  55% {
+    text-shadow: none;
+  }
+}
+
+/* DIGITAL THEME */
+.card_digital {
+  background: rgba(0, 20, 0, 0.95) !important;
+  border: 1px solid #00ff00 !important;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.2) !important;
+  font-family: 'Consolas', monospace !important;
+}
+
+.card_digital .title {
+  color: #00ff00 !important;
+}
+
+.card_digital .subtitle {
+  color: #008800 !important;
+}
+
+.card_digital .cityName {
+  color: #00ff00 !important;
+}
+
+.card_digital .temperature {
+  color: #00ff00 !important;
+}
+
+.card_digital .condition {
+  color: #00cc00 !important;
+}
+
+.card_digital .detailLabel {
+  color: #006600 !important;
+}
+
+.card_digital .detailValue {
+  color: #00ff00 !important;
+}
+
+.card_digital .cityCardName {
+  color: #00ff00 !important;
+}
+
+.card_digital .searchInput {
+  background: #001100 !important;
+  color: #00ff00 !important;
+}
+
+.card_digital .cityCard {
+  background: transparent !important;
+  border: 1px solid #00ff00 !important;
+}
+
+.card_digital .cityCard:hover,
+.card_digital .activeCityCard {
+  background: #00ff00 !important;
+  color: #000000 !important;
+}
+
+.card_digital .searchButton {
+  background: #00ff00 !important;
+  color: #000000 !important;
+}
+
+.card_digital .refreshButton {
+  background: #00ff00 !important;
+  color: #000000 !important;
+}
+
+/* NATURE THEME */
+.card_nature {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 240, 0.95)) !important;
+  border-radius: 28px !important;
+}
+
+.card_nature .title {
+  color: #2d5a27 !important;
+}
+
+.card_nature .subtitle {
+  color: #5a8f53 !important;
+}
+
+.card_nature .cityName {
+  color: #3d7a35 !important;
+}
+
+.card_nature .temperature {
+  color: #1e4620 !important;
+}
+
+.card_nature .condition {
+  color: #4a7c44 !important;
+}
+
+.card_nature .detailLabel {
+  color: #71b280 !important;
+}
+
+.card_nature .detailValue {
+  color: #2d5a27 !important;
+}
+
+.card_nature .searchSection {
+  background: rgba(113, 178, 128, 0.1) !important;
+  border-color: #71b280 !important;
+}
+
+.card_nature .cityCard {
+  background: rgba(113, 178, 128, 0.1) !important;
+  border: 1px solid #71b280 !important;
+}
+
+.card_nature .cityCard:hover,
+.card_nature .activeCityCard {
+  background: #71b280 !important;
+  color: white !important;
+}
+
+.card_nature .searchButton {
+  background: linear-gradient(135deg, #71b280, #3d7a35) !important;
+}
+
+.card_nature .refreshButton {
+  background: linear-gradient(135deg, #71b280, #3d7a35) !important;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - TABLET (768px)
+   ============================================ */
+@media (max-width: 768px) {
+  .mainLayout {
+    gap: 0.75rem;
+  }
+
+  .themeButtonVertical {
+    width: 38px;
+    height: 38px;
+  }
+
+  .themeButtonIcon {
+    font-size: 1.1rem;
+  }
+
+  .darkModeToggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .darkModeIcon {
+    font-size: 1.3rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE (600px)
+   ============================================ */
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .mainLayout {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .sidePanel {
+    order: 0;
+  }
+
+  .sidePanel:first-child {
+    order: -1;
+  }
+
+  .sidePanel:last-child {
+    order: 1;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .themeBarVertical {
+    flex-direction: row;
+  }
+
+  .themeButtonVertical {
+    width: 40px;
+    height: 40px;
+  }
+
+  .activeIndicatorVertical {
+    right: auto;
+    bottom: -2px;
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 3px;
+  }
+
+  .weatherCard {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .temperature {
+    font-size: 3rem;
+  }
+
+  .cityGrid {
+    gap: 0.4rem;
+  }
+
+  .cityCard {
+    padding: 0.4rem 0.2rem;
+  }
+
+  .cityFlag {
+    font-size: 1rem;
+  }
+
+  .cityCardName {
+    font-size: 0.55rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - SMALL MOBILE (400px)
+   ============================================ */
+@media (max-width: 400px) {
+  .container {
+    padding: 0.75rem;
+  }
+
+  .weatherCard {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .temperature {
+    font-size: 2.5rem;
+  }
+
+  .themeButtonVertical {
+    width: 36px;
+    height: 36px;
+  }
+
+  .themeButtonIcon {
+    font-size: 1rem;
+  }
+
+  .darkModeToggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .darkModeIcon {
+    font-size: 1.1rem;
+  }
+
+  .details {
+    gap: 1rem;
+  }
+
+  .detailValue {
+    font-size: 0.9rem;
+  }
+
+  .detailLabel {
+    font-size: 0.55rem;
+  }
+}

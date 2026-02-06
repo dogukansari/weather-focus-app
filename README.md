@@ -1,70 +1,118 @@
-# Getting Started with Create React App
+# 🌤️ Weather Focus
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Modern ve şık bir hava durumu uygulaması. Gerçek zamanlı hava durumu verilerini görüntüleyin, farklı temalar arasında geçiş yapın ve karanlık mod ile göz yorgunluğunu azaltın.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18.x-61DAFB?style=flat-square&logo=react)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript)
+![CSS Modules](https://img.shields.io/badge/CSS-Modules-1572B6?style=flat-square&logo=css3)
+![Open-Meteo](https://img.shields.io/badge/API-Open--Meteo-00A4E4?style=flat-square)
 
-In the project directory, you can run:
+## ✨ Özellikler
 
-### `npm start`
+- 🌡️ **Gerçek Zamanlı Hava Durumu** - Open-Meteo API ile anlık veriler
+- 🔍 **Şehir Arama** - Dünya genelinde herhangi bir şehri arayın
+- 🌍 **Popüler Şehirler** - Tek tıkla 8 popüler şehrin havasını görüntüleyin
+- 🎨 **5 Benzersiz Tema** - Modern, Piksel, Neon, Dijital, Doğa
+- 🌓 **Dark Mode** - Göz dostu karanlık tema (localStorage'da kaydedilir)
+- 📱 **Responsive Tasarım** - Mobil, tablet ve masaüstü uyumlu
+- 🇹🇷 **Türkçe Arayüz** - Tamamen Türkçe kullanıcı deneyimi
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🎨 Temalar
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Tema | Açıklama |
+|------|----------|
+| ✨ Modern | Minimalist ve şık tasarım |
+| 👾 Piksel | Retro 8-bit oyun tarzı |
+| 💜 Neon | Cyberpunk neon efektleri |
+| 🤖 Dijital | Matrix tarzı teknoloji teması |
+| 🌿 Doğa | Organik ve doğal renkler |
 
-### `npm test`
+## 🚀 Kurulum
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Gereksinimler
+- Node.js (v16 veya üzeri)
+- npm veya yarn
 
-### `npm run build`
+### Adımlar
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Projeyi klonlayın**
+```bash
+git clone https://github.com/kullaniciadi/weather-focus.git
+cd weather-focus
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Bağımlılıkları yükleyin**
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Uygulamayı başlatın**
+```bash
+npm start
+```
 
-### `npm run eject`
+4. **Tarayıcıda açın**
+```
+http://localhost:3000
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🛠️ Teknolojiler
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **React.js** - UI framework
+- **CSS Modules** - Scoped styling
+- **Open-Meteo API** - Ücretsiz hava durumu verileri (API key gerektirmez)
+- **localStorage** - Dark mode tercihi kaydetme
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📂 Proje Yapısı
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+weather-focus/
+├── public/
+│   └── index.html
+├── src/
+│   ├── App.js          # Ana bileşen
+│   ├── App.module.css  # Stiller ve temalar
+│   └── index.js        # Giriş noktası
+├── package.json
+└── README.md
+```
 
-## Learn More
+## 🌐 API
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Bu proje [Open-Meteo](https://open-meteo.com/) API'sini kullanmaktadır:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Geocoding API** - Şehir adından koordinat bulma
+- **Forecast API** - Hava durumu verileri
 
-### Code Splitting
+> 💡 Open-Meteo tamamen ücretsizdir ve API anahtarı gerektirmez!
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📸 Ekran Görüntüleri
 
-### Analyzing the Bundle Size
+### Light Mode
+Modern tema ile açık mod görünümü.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Dark Mode
+Göz dostu karanlık mod.
 
-### Making a Progressive Web App
+### Farklı Temalar
+5 benzersiz tema seçeneği.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🤝 Katkıda Bulunma
 
-### Advanced Configuration
+1. Fork yapın
+2. Feature branch oluşturun (`git checkout -b feature/yeni-ozellik`)
+3. Değişikliklerinizi commit edin (`git commit -m 'Yeni özellik eklendi'`)
+4. Branch'i push edin (`git push origin feature/yeni-ozellik`)
+5. Pull Request açın
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📝 Lisans
 
-### Deployment
+Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 👤 Geliştirici
 
-### `npm run build` fails to minify
+Portföy projesi olarak geliştirilmiştir.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+⭐ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
